@@ -1,0 +1,48 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  name     String
+  email    String  @unique
+  password String
+  role     Role
+  products Product[]
+  streams  Stream[]
+  orders   Order[]
+}
+
+model Product {
+  id          Int    @id @default(autoincrement())
+  title       String
+  price       Float
+  description String
+  sellerId    Int
+  seller      User   @relation(fields: [sellerId], references: [id])
+}
+
+model Stream {
+  id        Int    @id @default(autoincrement())
+  title     String
+  creatorId Int
+  creator   User   @relation(fields: [creatorId], references: [id])
+}
+
+model Order {
+  id     Int @id @default(autoincrement())
+  userId Int
+  total  Float
+  user   User @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  CREATOR
+  SELLER
+  VIEWER
+}
