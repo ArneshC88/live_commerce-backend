@@ -1,6 +1,6 @@
-# LIVEBY Backend Clone
 
-Backend for a live commerce platform.
+
+BACKEND FOR A LIVE COMMERCE PLATFORM
 
 Tech:
 - Node.js, Express
